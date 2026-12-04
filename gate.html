@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace UNECATEF × Vestiaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #0b1220; color: #eef2f8; font-family: "Space Grotesk", system-ui, sans-serif; }
+.card { width: 100%; max-width: 420px; background: #111a2b; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 32px 28px; display: grid; gap: 22px; }
+.logos { display: flex; align-items: center; gap: 14px; }
+.logos .sep { width: 1px; height: 30px; background: rgba(255,255,255,.12); }
+.label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #f03529; }
+h1 { margin: 6px 0 0; font-family: "Archivo", Arial, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -.015em; }
+form { display: grid; gap: 12px; }
+label { font-size: 13px; color: #a9b4c6; }
+input { width: 100%; font: inherit; font-size: 16px; color: #eef2f8; background: #0b1220; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 13px 14px; }
+input:focus { outline: 2px solid #eef2f8; outline-offset: 2px; }
+button { font: inherit; font-weight: 700; font-size: 15px; color: #fff; background: #f03529; border: 0; border-radius: 10px; padding: 13px 16px; cursor: pointer; }
+button[disabled] { opacity: .6; cursor: wait; }
+.err { min-height: 20px; margin: 0; font-size: 13.5px; color: #ff8a80; }
+.foot { margin: 0; font-size: 12px; color: #a9b4c6; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logos">
+    <img src="logo-vestiaires.png" alt="Vestiaires Coaching" height="26" style="height:26px;width:auto">
+    <span class="sep" aria-hidden="true"></span>
+    <img src="logo-unecatef-blanc.png" alt="UNECATEF" height="40" style="height:40px;width:auto">
+  </div>
+  <div>
+    <p class="label">Espace privé</p>
+    <h1>UNECATEF × Vestiaires</h1>
+  </div>
+  <form id="f">
+    <label for="pw">Mot de passe</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button id="go" type="submit">Accéder à l'espace</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="foot">Accès réservé aux équipes de l'UNECATEF et de Vestiaires Coaching.</p>
+</main>
+<script>
+(function () {
+  var D = /*__DATA__*/null;
+  var S = window.crypto && window.crypto.subtle;
+  var KEY = 'unecatef-cle-' + (D && D.salt);
+  var err = document.getElementById('err'), go = document.getElementById('go');
+  function bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function store(get, val) { try { return get ? sessionStorage.getItem(KEY) : sessionStorage.setItem(KEY, val); } catch (e) { return null; } }
+  function show(key) {
+    return S.decrypt({ name: 'AES-GCM', iv: bytes(D.iv) }, key, bytes(D.ct)).then(function (buf) {
+      var html = new TextDecoder().decode(buf);
+      document.open(); document.write(html); document.close();
+      return key;
+    });
+  }
+  if (!S || !D) { err.textContent = "Ce navigateur ne permet pas d'ouvrir l'espace."; go.disabled = true; return; }
+  var saved = store(true);
+  if (saved) {
+    S.importKey('raw', bytes(saved), 'AES-GCM', true, ['decrypt']).then(show).catch(function () { try { sessionStorage.removeItem(KEY); } catch (e) {} });
+  }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = ''; go.disabled = true; go.textContent = 'Ouverture…';
+    var pw = document.getElementById('pw').value;
+    S.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) { return S.deriveKey({ name: 'PBKDF2', salt: bytes(D.salt), iterations: D.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']); })
+      .then(function (key) {
+        return S.exportKey('raw', key).then(function (raw) {
+          var s = '', u = new Uint8Array(raw); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+          return show(key).then(function () { store(false, btoa(s)); });
+        });
+      })
+      .catch(function () { err.textContent = 'Mot de passe incorrect.'; go.disabled = false; go.textContent = "Accéder à l'espace"; });
+  });
+})();
+</script>
+</body>
+</html>

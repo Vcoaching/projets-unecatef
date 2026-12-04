@@ -1,0 +1,1050 @@
+<title>Avancée UNECATEF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : tableau de bord à vues (accueil → sujet → volet), charte de la page IEFF × Vestiaires : fond nuit, Archivo (titres) + Space Grotesk, rouge Vestiaires. */
+:root {
+  --night: #0b1220;
+  --night-2: #111a2b;
+  --night-3: #18233a;
+  --ice: #eef2f8;
+  --mist: #a9b4c6;
+  --yellow: #f5b82e;
+  --line: rgba(255,255,255,.12);
+  --red: #f03529;
+  --blue: #3f8de0;           /* bleu UNECATEF */
+  --display: "Archivo", "Arial", sans-serif;
+  --text: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { background: var(--night); color: var(--ice); font-family: var(--text); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap: balance; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: inherit; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Barre du haut ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(11,18,32,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+.top .logos { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; }
+.top .logos img { display: block; width: auto; }
+.top .logos .v { height: 26px; }
+.top .logos .u { height: 40px; }
+.top .logos .sep { width: 1px; height: 30px; background: var(--line); }
+.crumbs { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mist); min-width: 0; overflow: hidden; white-space: nowrap; }
+.crumbs a { text-decoration: none; color: var(--mist); }
+.crumbs a:hover { color: var(--ice); }
+.crumbs b { color: var(--ice); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.crumbs .slash { opacity: .4; }
+.updated { margin-left: auto; font-size: 12px; color: var(--mist); white-space: nowrap; }
+.topnav { flex-shrink: 0; }
+.topnav a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ice); text-decoration: none; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, background .2s; }
+.topnav a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.topnav a:hover { border-color: rgba(240,53,41,.6); }
+.topnav a.on { background: var(--red); border-color: var(--red); }
+.topnav a.on::before { background: #fff; }
+@media (max-width: 720px) { .updated, .crumbs { display: none; } .topnav { margin-left: auto; } }
+
+/* ---------- Réunions ---------- */
+.meetings { display: grid; gap: 14px; max-width: 920px; }
+.meeting { display: grid; grid-template-columns: 120px minmax(0,1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--night-2); }
+.meeting .md { background: var(--night-3); border-right: 1px solid var(--line); display: grid; place-content: center; text-align: center; padding: 18px 10px; gap: 2px; }
+.meeting .md b { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; }
+.meeting .md span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.meeting .mb { padding: 20px 24px; display: grid; gap: 8px; align-content: center; }
+.meeting .mb h2 { font-size: 24px; line-height: 1.1; }
+.meeting .mb p { font-size: 14.5px; color: var(--mist); }
+.meeting .mb .go { justify-self: start; }
+.meeting .slot { justify-self: start; font-size: 13px; color: var(--mist); border: 1px dashed rgba(238,242,248,.3); border-radius: 8px; padding: 6px 12px; }
+@media (max-width: 520px) { .meeting { grid-template-columns: 84px minmax(0,1fr); } .meeting .md b { font-size: 32px; } }
+
+/* ---------- Vues ---------- */
+.view { padding-block: 44px 64px; }
+.view-head { display: grid; gap: 12px; margin-bottom: 32px; max-width: 780px; }
+.view-head h1 { font-size: clamp(44px, 6vw, 76px); line-height: .98; }
+.view-head h1.long { font-size: clamp(36px, 4.4vw, 60px); }
+.view-head:has(h1.long) { max-width: none; }
+.view-head h1 em { font-style: normal; color: var(--red); }
+.view-head .lead { font-size: 18px; color: var(--mist); max-width: 60ch; }
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--mist); text-decoration: none; margin-bottom: 4px; }
+.back:hover { color: var(--ice); }
+
+.pill { justify-self: start; display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mist); }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.live { color: #5fd38d; border-color: rgba(95,211,141,.4); }
+.pill.prep { color: #f2b544; border-color: rgba(242,181,68,.4); }
+
+.chip { justify-self: start; font-family: var(--display); font-weight: 800; font-size: 17px; padding: 2px 11px; border: 1px solid rgba(240,53,41,.55); border-radius: 6px; background: rgba(240,53,41,.08); }
+
+/* ---------- Blocs illustrés ---------- */
+.blocks { display: grid; gap: 18px; }
+.blocks.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.blocks.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+@media (max-width: 900px) { .blocks.three { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .blocks.two { grid-template-columns: 1fr; } }
+.block { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--night-2); text-decoration: none; color: var(--ice); transition: border-color .2s, transform .2s; }
+.block:hover { border-color: rgba(240,53,41,.6); transform: translateY(-2px); }
+.block .art { aspect-ratio: 16/9; max-width: 100%; position: relative; overflow: hidden; }
+.block .art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.block .body { padding: 22px 24px 24px; display: grid; gap: 10px; align-content: start; }
+.block h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.02; }
+.blocks.three .block h2 { font-size: clamp(26px, 2.3vw, 32px); }
+.block .body p.proj { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--red); margin-top: 6px; }
+.block .body p.proj + h2 { margin-top: -4px; }
+.pill.dispo { color: #8cbcf0; border-color: rgba(63,141,224,.5); }
+.block .body p { color: var(--mist); font-size: 15px; }
+.block .body p.label { color: var(--red); font-size: 11px; }
+.block .meta { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 13px; color: var(--mist); margin-top: 4px; }
+.block .meta b { color: var(--ice); font-weight: 600; }
+.block .go { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--red); }
+.soon { margin-top: 18px; border: 1px dashed rgba(255,255,255,.2); border-radius: 12px; padding: 16px 20px; color: var(--mist); font-size: 14px; }
+
+/* ---------- Panneaux ---------- */
+.panel { background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 18px; align-content: start; min-width: 0; }
+.panel h2 { font-size: 30px; line-height: 1.05; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+.stack { display: grid; gap: 18px; }
+
+/* personnes */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.person { background: var(--night-3); border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px 14px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: #22304b; overflow: hidden; }
+.avatar svg { width: 100%; height: 100%; display: block; }
+.person b { font-weight: 600; font-size: 15px; }
+.person span { font-size: 12px; color: var(--mist); }
+.tbd { font-family: var(--display); font-weight: 800 !important; font-size: 20px !important; letter-spacing: .04em; }
+
+/* calendrier */
+.cal { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; }
+@media (max-width: 1000px) { .cal { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 520px) { .cal { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.month { background: var(--night-3); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; align-content: start; }
+.month .mh { padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.month .mh b { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.month .mh span { font-size: 11px; color: var(--mist); font-variant-numeric: tabular-nums; }
+.month .mb { padding: 16px 12px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.month .mb small { font-size: 12px; color: var(--mist); }
+
+/* ---------- Vue Ouvrage : tient dans un écran 16:9 ---------- */
+.view.fit { padding-block: 0; }
+.view.full { padding: 0; }
+.view.full > #pres-host { animation: none; }
+.fit-frame { height: calc(100dvh - 65px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); min-height: 600px; display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: clamp(12px, 2.4vh, 26px); padding-block: clamp(14px, 3vh, 34px); }
+.fit-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.fit-head h1 { font-size: clamp(34px, 6vh, 64px); line-height: .95; }
+.fit-head h1 em { font-style: normal; color: var(--red); }
+.fit-head .tag { font-size: clamp(14px, 2vh, 18px); color: var(--mist); max-width: 46ch; }
+.fit-head .back { margin-bottom: 6px; }
+.fit-cols { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 16px; min-height: 0; }
+.fit-cols .panel { gap: clamp(6px, 1.3vh, 14px); padding: clamp(12px, 2.2vh, 24px); }
+.fit-cols h2 { font-size: clamp(20px, 3vh, 28px); }
+.reasons { display: grid; gap: clamp(8px, 1.6vh, 14px); }
+.reason { border-left: 3px solid var(--red); padding: 2px 0 2px 14px; }
+.reason b { display: block; font-weight: 600; font-size: clamp(14px, 2vh, 17px); line-height: 1.3; }
+.reason span { display: block; font-size: clamp(12px, 1.7vh, 14px); color: var(--mist); }
+.crits { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: clamp(8px, 1.3vh, 12px); }
+.crit { background: var(--night-3); border: 1px solid var(--line); border-radius: 10px; padding: clamp(7px, 1.3vh, 12px) 12px; display: grid; gap: 2px; align-content: start; }
+.crit { grid-column: span 2; } .crit:nth-child(n+4) { grid-column: span 3; }
+.crit .num { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 4.2vh, 42px); line-height: 1; }
+.crit p { font-size: clamp(11.5px, 1.65vh, 14px); line-height: 1.3; }
+.steps { display: grid; gap: clamp(8px, 1.6vh, 14px); }
+.stepline { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; align-items: start; }
+.stepline .n { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.6vh, 30px); line-height: 1; color: var(--red); min-width: 1.6em; }
+.stepline b { display: block; font-weight: 600; font-size: clamp(14px, 2vh, 16px); line-height: 1.3; }
+.stepline span { display: block; font-size: clamp(12px, 1.7vh, 14px); color: var(--mist); }
+.print { align-self: end; background: var(--red); border-radius: 10px; padding: clamp(10px, 1.8vh, 16px) 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.print b { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.6vh, 30px); line-height: 1; }
+.print span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+/* parties de la page Ouvrage */
+.part { display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(6px, 1.2vh, 12px); min-height: 0; }
+.part-title { display: flex; align-items: center; gap: 10px; font-family: var(--text); font-weight: 700; font-size: 12px !important; letter-spacing: .14em; text-transform: uppercase; line-height: 1 !important; color: var(--ice); }
+.fit-next { font-size: 14px; color: var(--mist); }
+.fit-next a { color: var(--ice); font-weight: 600; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.part-title span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--red); font-size: 11px; letter-spacing: 0; }
+/* ---------- Planning croisé ---------- */
+.plan-panel { gap: 16px; }
+.plan-title { font-size: 30px; line-height: 1; }
+.plan-legend { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--mist); }
+.plan-legend span { display: inline-flex; align-items: center; gap: 9px; }
+.plan-legend i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.plan-legend b { color: var(--ice); font-weight: 600; }
+.plan-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.plan { min-width: 1040px; display: grid; grid-template-columns: 190px minmax(0,1fr); }
+.plan .months { grid-column: 2; position: relative; display: grid; grid-template-columns: var(--cols); height: 34px; }
+.plan .months span { padding: 0 0 0 10px; border-left: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mist); display: flex; align-items: center; }
+.lane-track .now-tag { position: absolute; bottom: 8px; transform: translateX(-50%); z-index: 3; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: .1em; padding: 2px 6px; border-radius: 4px; background: var(--ice); color: var(--night); border: 0; line-height: 1.3; }
+.lane-name { padding: 16px 18px 16px 0; border-top: 1px solid var(--line); display: grid; align-content: start; gap: 6px; }
+.lane-name .bar-c { width: 28px; height: 4px; border-radius: 2px; }
+.lane-name b { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.05; }
+.lane-name small { font-size: 12.5px; color: var(--mist); line-height: 1.35; }
+.lane-track { position: relative; border-top: 1px solid var(--line); background-image: var(--grid); }
+.lane-track.ouvrage { background-color: rgba(245,184,46,.035); }
+.lane-track.event { background-color: rgba(63,141,224,.05); }
+.lane-track .now { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(238,242,248,.7); z-index: 2; pointer-events: none; }
+.pitem { position: absolute; left: 0; top: 0; }
+.pitem .lbl { display: block; white-space: nowrap; line-height: 1.2; padding-bottom: 7px; }
+.pitem .lbl em { font-style: normal; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--yellow); margin-right: 8px; }
+.pitem .lbl span { font-size: 13.5px; font-weight: 500; }
+.pitem .lbl small { display: block; font-size: 12px; color: var(--mist); margin-top: 1px; }
+.pitem.end { text-align: right; }
+.pitem .seg { display: block; height: 10px; border-radius: 5px; background: var(--yellow); }
+.pitem .seg.open { background: linear-gradient(90deg, var(--yellow) 0 30%, rgba(245,184,46,0)); }
+.pitem .dia { display: block; width: 13px; height: 13px; margin: -1px 0 0 -6.5px; transform: rotate(45deg); border-radius: 2px; background: var(--yellow); box-shadow: 0 0 0 3px var(--night-2); }
+.pitem.end .dia { margin-left: auto; margin-right: -6.5px; }
+.pitem.pkey .lbl em { color: var(--ice); background: var(--yellow); color: var(--night); padding: 0 6px; border-radius: 4px; }
+.event-row { display: grid; grid-template-columns: var(--cols); padding: 14px 0 40px; }
+.ev { margin: 0 5px; border-radius: 10px; background: rgba(63,141,224,.14); border: 1px solid rgba(63,141,224,.45); padding: 12px 12px 13px; display: grid; gap: 8px; align-content: start; }
+.ev .when { font-family: var(--display); font-weight: 800; font-size: 15px; color: #8cbcf0; line-height: 1; }
+.ev p { font-size: 13px; line-height: 1.35; color: var(--mist); }
+.ev p b { display: block; color: var(--ice); font-weight: 600; font-size: 13.5px; }
+.ev.final { background: var(--blue); border-color: var(--blue); }
+.ev.final .when { color: #fff; } .ev.final p { color: rgba(255,255,255,.85); }
+.ev-empty { margin: 0 5px; }
+.hypo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: -8px 0 18px; padding: 12px 16px; border: 1px dashed rgba(238,242,248,.35); border-radius: 12px; font-size: 14.5px; color: var(--mist); }
+.hypo b { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--night); background: var(--ice); padding: 3px 8px; border-radius: 4px; }
+.hypo strong { color: var(--ice); font-weight: 600; }
+.plan-note { font-size: 13px; color: var(--mist); }
+@media (max-width: 900px) {
+  .view.fit { padding-block: 0 48px; }
+  .fit-frame { height: auto; min-height: 0; }
+  .fit-cols { grid-template-columns: 1fr; }
+}
+
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--mist); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+
+/* ---------- Communication ---------- */
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .view > .wrap { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (prefers-reduced-motion: reduce) { .block, .block:hover { transition: none; transform: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logos" href="#accueil" aria-label="Accueil du tableau de bord">
+      <img class="v" src="logo-vestiaires.png" alt="Vestiaires Coaching" width="97" height="26">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="u" src="logo-unecatef-blanc.png" alt="UNECATEF" width="60" height="40">
+    </a>
+    <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+    <span class="updated" id="updated"></span>
+    <nav class="topnav" aria-label="Rubriques"><a href="#reunions" id="nav-reunions">Réunions</a></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+<template id="tpl-reunion-2026-10-19"><style>
+/* Layout : vestiaire de nuit — hero sur tracé de terrain, puis un « vestiaire » par service, rail de navigation latéral */
+:host{display:block;
+  --bg:#0a1120;
+  --surface:#111a2d;
+  --surface-2:#16213a;
+  --line:#22304f;
+  --fg:#eef2f8;
+  --muted:#93a0bb;
+  --red:#f03529;
+  --red-soft:rgba(240,53,41,.14);
+  --pitch:rgba(238,242,248,.07);
+  --display:"Archivo","Arial",sans-serif;
+  --body:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --radius:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.pbody{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;line-height:1.02;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.muted{color:var(--muted)}
+
+/* ---------- Barre haute ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,17,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.vlogo{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1}
+.vlogo b{font-family:var(--display);font-weight:800;font-style:normal;background:var(--red);color:#fff;padding:3px 9px 2px;transform:skewX(-10deg);font-size:20px;letter-spacing:.02em}
+.vlogo i{font-family:var(--display);font-weight:800;font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--fg);transform:skewX(-10deg);margin-top:2px}
+.x{color:var(--muted);font-size:14px}
+.partner{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
+.navlinks a:hover,.navlinks a.on{color:var(--fg);background:var(--surface-2)}
+@media (max-width:860px){.navlinks{display:none}}
+
+.backdash{font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.backdash:hover{color:var(--fg);border-color:var(--fg)}
+.top .wrap{justify-content:flex-start}.top .navlinks{margin-left:auto}
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.pitch{position:absolute;inset:0;pointer-events:none}
+.pitch svg{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:min(980px,120%);height:auto;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 40%,rgba(240,53,41,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px);display:grid;gap:22px}
+.hero h1{font-size:clamp(38px,5.8vw,76px);max-width:17ch;line-height:1}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:56ch;color:#cdd5e4}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(17,26,45,.7)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;padding:14px 22px;border-radius:12px;background:var(--red);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(240,53,41,.35)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--fg);box-shadow:none}
+
+/* ---------- Vue d'ensemble ---------- */
+.overview{padding-block:clamp(56px,8vw,96px)}
+.sec-head{display:grid;gap:10px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,4vw,46px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.grid4{grid-template-columns:1fr}}
+.svc{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 22px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;min-width:0}
+.svc::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--red-soft),transparent 60%);opacity:0;transition:opacity .3s}
+.svc:hover{transform:translateY(-6px);border-color:var(--red)}
+.svc:hover::before{opacity:1}
+.svc>*{position:relative}
+.svc .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);transition:background .3s,color .3s}
+.svc:hover .tag{background:var(--red);color:#fff}
+.svc h3{font-size:24px}
+.svc p{font-size:14.5px;color:var(--muted);flex:1}
+.svc .go{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.svc .go span{transition:transform .3s}
+.svc:hover .go span{transform:translateX(6px)}
+
+/* ---------- Sections service ---------- */
+.service{padding-block:clamp(64px,9vw,112px);border-top:1px solid var(--line);scroll-margin-top:124px}
+.service:nth-of-type(even){background:linear-gradient(180deg,rgba(17,26,45,.55),transparent)}
+.s-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.s-grid{grid-template-columns:1fr}}
+.s-intro{display:grid;gap:18px;position:sticky;top:140px}
+@media (max-width:900px){.s-intro{position:static}}
+.s-intro h2{font-size:clamp(38px,5vw,60px)}
+.s-intro h2 .apos{color:var(--red)}
+.q{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.s-intro .what{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:42ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+
+.stack{display:grid;gap:16px;min-width:0}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:24px;display:grid;gap:16px;min-width:0;transition:border-color .3s}
+.panel:hover{border-color:#34446b}
+.panel.red{background:var(--red);border-color:var(--red);color:#fff}
+.panel.red .q{color:rgba(255,255,255,.8)}
+
+/* Objectifs */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:10px;background:var(--surface-2);transition:transform .25s,background .25s}
+.goals li:hover{transform:translateX(6px);background:#1b2846}
+.goals li svg{width:22px;height:22px;margin-top:2px;color:var(--red);transition:transform .25s}
+.goals li:hover svg{transform:scale(1.15)}
+.goals strong{display:block;font-weight:700}
+
+/* Chiffres clés */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fig{padding:18px;border-radius:12px;background:var(--surface-2);display:grid;gap:4px;transition:transform .25s,background .25s;min-width:0}
+.fig:hover{transform:translateY(-4px);background:#1d2a4a}
+.fig b{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.fig b small{font-size:20px;color:var(--red);margin-left:2px}
+.fig span{font-size:13.5px;color:var(--muted);line-height:1.4}
+
+/* Vest'Air : épisodes */
+.episodes{display:grid;gap:8px}
+.ep{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface-2);cursor:default;position:relative;overflow:hidden;transition:background .25s}
+.ep::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width 1.6s linear}
+.ep:hover{background:#1b2846}
+.ep:hover::after{width:100%}
+.play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:background .25s,border-color .25s}
+.play svg{width:16px;height:16px;margin-left:2px}
+.ep:hover .play{background:var(--red);border-color:var(--red)}
+.ep p{font-weight:600;font-size:15px;line-height:1.35}
+.ep time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wave{display:flex;align-items:flex-end;gap:3px;height:18px}
+.wave i{width:3px;background:var(--muted);border-radius:2px;height:30%}
+.ep:hover .wave i{background:var(--red);animation:eq .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.ep-meta{display:flex;align-items:center;gap:12px}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-size:13px;font-weight:600}
+.route .track{position:relative;height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.route .track i{position:absolute;inset:0 auto 0 0;width:35%;background:var(--red);border-radius:6px;animation:drive 6s ease-in-out infinite alternate}
+@keyframes drive{from{width:8%}to{width:100%}}
+
+/* Live */
+.live-badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.14em;padding:6px 12px;border-radius:6px;background:var(--red);color:#fff}
+.live-badge i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.coach{border:1px dashed #3a4a73;border-radius:12px;padding:16px;text-align:center;display:grid;gap:6px;justify-items:center;transition:border-color .25s,transform .25s}
+.coach:hover{border-color:var(--red);transform:translateY(-3px)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+.avatar svg{width:26px;height:26px;color:var(--muted)}
+.coach b{font-size:14px}.coach span{font-size:12.5px;color:var(--muted)}
+.duo .vs{font-family:var(--display);font-weight:800;font-size:22px;color:var(--red)}
+.season{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.season div{display:grid;gap:6px;justify-items:center;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.season i{display:block;width:100%;height:28px;border-radius:5px;background:var(--surface-2);transition:background .25s,transform .25s}
+.season .on i{background:var(--red)}
+.season .on:hover i{transform:scaleY(1.25)}
+.season .on{color:var(--fg);font-weight:700}
+.flow{display:grid;grid-template-columns:3fr 1fr;gap:4px;font-size:13px;font-weight:700}
+.flow div{padding:12px 14px;border-radius:8px;background:var(--surface-2);transition:background .25s}
+.flow div:last-child{background:var(--red-soft);color:var(--fg)}
+.flow div:hover{background:#1d2a4a}
+.flow small{display:block;font-weight:500;color:var(--muted)}
+@media (max-width:480px){.season span{font-size:9px}}
+
+/* Classiques : étagère */
+.shelf{display:flex;align-items:flex-end;gap:5px;height:190px;padding:0 6px;border-bottom:6px solid #2a3858;overflow-x:auto;overflow-y:hidden}
+.spine{flex:0 0 auto;width:30px;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.88);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s;cursor:default}
+.spine:hover{transform:rotate(180deg) translateY(16px);filter:brightness(1.2)}
+.shelf-note{font-size:13px;color:var(--muted)}
+.formats{display:flex;gap:10px;flex-wrap:wrap}
+.fmt{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--surface-2);font-weight:700;transition:transform .25s}
+.fmt:hover{transform:translateY(-3px)}
+.fmt svg{width:22px;height:22px;color:var(--red)}
+
+/* Étranger : parcours */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+.steps li{position:relative;padding:20px 18px;border-radius:12px;background:var(--surface-2);display:grid;gap:8px;counter-increment:s;transition:transform .25s,background .25s}
+.steps li:hover{transform:translateY(-4px);background:#1d2a4a}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:var(--red)}
+.steps b{font-size:15px}
+.steps span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.globe{display:flex;flex-wrap:wrap;gap:8px}
+.globe span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);transition:border-color .25s,background .25s}
+.globe span:hover{border-color:var(--red);background:var(--red-soft)}
+
+/* Récap */
+.recap{padding-block:clamp(64px,9vw,104px);border-top:1px solid var(--line)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--surface)}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--display);font-weight:800;font-size:20px;white-space:nowrap}
+tbody tr:hover td:first-child{color:var(--red)}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+/* Rail latéral */
+.rail{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:12px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none}
+.rail a span{font-size:12px;font-weight:700;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:var(--surface-2);padding:4px 10px;border-radius:6px;white-space:nowrap}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a i{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);transition:all .25s}
+.rail a.on i{background:var(--red);border-color:var(--red);transform:scale(1.3)}
+@media (max-width:1240px){.rail{display:none}}
+
+/* Apparitions au défilement (amélioration progressive, état de repos visible) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes rise{from{transform:translateY(28px);opacity:.25}to{transform:none;opacity:1}}
+  }
+}
+.hero .wrap>*{animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}.hero .wrap>*:nth-child(5){animation-delay:.32s}
+@keyframes in{from{transform:translateY(18px)}to{transform:none}}
+
+/* barre de la présentation, sous la barre du tableau de bord */
+.subbar{position:sticky;top:calc(65px + env(safe-area-inset-top,0px));z-index:45;background:rgba(10,17,32,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subbar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;max-width:1240px}
+.subbar .backr{font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.subbar .backr:hover{color:var(--fg);border-color:var(--fg)}
+.subbar .when{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.subbar .navlinks{margin-left:auto}
+@media (max-width:860px){.subbar .when{display:none}}
+</style><div class="pbody"><div class="subbar"><div class="wrap"><a class="backr" href="#reunions">← Réunions</a><span class="when">19 octobre 2026</span><nav class="navlinks" aria-label="Sections de la présentation"><a href="#vestair">Vest'Air</a><a href="#live">Vcoaching Live</a><a href="#classiques">Classiques</a><a href="#etranger">Coacher à l'étranger</a></nav></div></div><nav class="rail" aria-label="Navigation rapide">
+  <a href="#top"><span>Introduction</span><i></i></a>
+  <a href="#vestair"><span>Vest'Air</span><i></i></a>
+  <a href="#live"><span>Vcoaching Live</span><i></i></a>
+  <a href="#classiques"><span>Vcoaching Classiques</span><i></i></a>
+  <a href="#etranger"><span>Coacher à l'étranger</span><i></i></a>
+  <a href="#recap"><span>Récapitulatif</span><i></i></a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="pitch" aria-hidden="true">
+    <svg viewBox="0 0 1050 680" fill="none" stroke="var(--pitch)" stroke-width="3">
+      <rect x="5" y="5" width="1040" height="670" rx="4"/>
+      <line x1="525" y1="5" x2="525" y2="675"/>
+      <circle cx="525" cy="340" r="91"/>
+      <circle cx="525" cy="340" r="5" fill="var(--pitch)"/>
+      <rect x="5" y="138" width="165" height="404"/>
+      <rect x="5" y="248" width="55" height="184"/>
+      <path d="M170 267 A91 91 0 0 1 170 413"/>
+      <rect x="880" y="138" width="165" height="404"/>
+      <rect x="990" y="248" width="55" height="184"/>
+      <path d="M880 267 A91 91 0 0 0 880 413"/>
+      <circle cx="115" cy="340" r="5" fill="var(--pitch)"/>
+      <circle cx="935" cy="340" r="5" fill="var(--pitch)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Rendez-vous UNECATEF · 19 et 20 octobre 2026</p>
+    <h1>Quatre nouveaux services <em>pour les entraîneurs</em></h1>
+    <p class="lead">Des podcasts pour préparer sa séance sur la route du stade, des webinaires en direct avec des coachs professionnels, 15 ans d'archives du magazine et des offres d'emploi à l'étranger. Tout est pensé pour le coach de terrain.</p>
+    <div class="meta">
+      <span class="chip"><span class="dot"></span>Podcast</span>
+      <span class="chip"><span class="dot"></span>Webinaire live</span>
+      <span class="chip"><span class="dot"></span>Bibliothèque numérique</span>
+      <span class="chip"><span class="dot"></span>Emploi à l'étranger</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#services">Découvrir les services
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <a class="btn ghost" href="#recap">Voir le récapitulatif</a>
+    </div>
+  </div>
+</section>
+
+<section class="overview" id="services">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Les nouveautés Vestiaires Coaching</p>
+      <h2>Quatre rendez-vous, un même objectif : faire progresser le coaching</h2>
+    </div>
+    <div class="grid4">
+      <a class="svc rise" href="#vestair">
+        <span class="tag">Podcast</span>
+        <h3>Vest'Air</h3>
+        <p>Préparer sa séance en 15 minutes sur le chemin du stade.</p>
+        <span class="go">Découvrir <span>→</span></span>
+      </a>
+      <a class="svc rise" href="#live">
+        <span class="tag">Webinaire</span>
+        <h3>Vcoaching Live</h3>
+        <p>Deux coachs professionnels répondent en direct aux entraîneurs.</p>
+        <span class="go">Découvrir <span>→</span></span>
+      </a>
+      <a class="svc rise" href="#classiques">
+        <span class="tag">Bibliothèque</span>
+        <h3>Vcoaching Classiques</h3>
+        <p>Le meilleur de 15 années de magazines Vestiaires, en numérique.</p>
+        <span class="go">Découvrir <span>→</span></span>
+      </a>
+      <a class="svc rise" href="#etranger">
+        <span class="tag">Emploi</span>
+        <h3>Coacher à l'étranger</h3>
+        <p>Des offres d'emploi réservées aux abonnés qui visent une expérience hors de France.</p>
+        <span class="go">Découvrir <span>→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VEST'AIR ========== -->
+<section class="service" id="vestair">
+  <div class="wrap s-grid">
+    <div class="s-intro rise">
+      <p class="eyebrow">Podcast de terrain</p>
+      <h2>Vest<span class="apos">'</span>Air</h2>
+      <p class="q">Qu'est-ce que c'est ?</p>
+      <p class="what">Une série de podcasts de terrain dédiée aux entraîneurs pour préparer sa séance en 15 minutes, sur le chemin du stade.</p>
+      <div class="badges">
+        <span class="chip"><span class="dot"></span>15 min par épisode</span>
+        <span class="chip"><span class="dot"></span>Sur vcoaching.com</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel rise">
+        <p class="q">Le temps d'un trajet</p>
+        <div class="route" aria-hidden="true"><span>Départ</span><div class="track"><i></i></div><span>Stade · 15 min</span></div>
+      </div>
+      <div class="panel rise">
+        <p class="q">Quelles thématiques ?</p>
+        <div class="episodes">
+          <div class="ep"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><p>Quel est le nombre idéal de joueurs pour organiser une séance ?</p><span class="ep-meta"><span class="wave"><i></i><i></i><i></i><i></i></span><time>15:00</time></span></div>
+          <div class="ep"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><p>Comment gérer un joueur d'entraînement et un joueur de match ?</p><span class="ep-meta"><span class="wave"><i></i><i></i><i></i><i></i></span><time>15:00</time></span></div>
+          <div class="ep"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><p>Causerie d'avant-match : quels leviers spécifiques chez les filles ?</p><span class="ep-meta"><span class="wave"><i></i><i></i><i></i><i></i></span><time>15:00</time></span></div>
+          <div class="ep"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><p>Comment travailler la vitesse, avec et sans ballon ?</p><span class="ep-meta"><span class="wave"><i></i><i></i><i></i><i></i></span><time>15:00</time></span></div>
+          <div class="ep"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><p>Quand surclasser et quand garder dans la catégorie ?</p><span class="ep-meta"><span class="wave"><i></i><i></i><i></i><i></i></span><time>15:00</time></span></div>
+        </div>
+      </div>
+      <div class="panel rise">
+        <p class="q">Quels objectifs ?</p>
+        <ul class="goals">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Offrir aux coachs des contenus opérationnels et des outils clés en main, simples à mettre en place.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span>Permettre aux entraîneurs d'accéder à ces contenus en toutes circonstances.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.2 12.5 7 22l5-3 5 3-1.2-9.5"/></svg><span>Mettre à disposition les conseils experts de spécialistes de leur discipline.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LIVE ========== -->
+<section class="service" id="live">
+  <div class="wrap s-grid">
+    <div class="s-intro rise">
+      <p class="eyebrow">Webinaire en direct</p>
+      <h2>Vcoaching Live</h2>
+      <span class="live-badge" style="justify-self:start"><i></i>EN DIRECT</span>
+      <p class="q">Qu'est-ce que c'est ?</p>
+      <p class="what">Un webinaire par des coachs, pour des coachs. Deux coachs professionnels répondent en direct aux questions des entraîneurs.</p>
+      <div class="badges">
+        <span class="chip"><span class="dot"></span>Réservé aux abonnés Vestiaires</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel rise">
+        <p class="q">Comment ça marche ?</p>
+        <div class="figs">
+          <div class="fig"><b>2</b><span>coachs professionnels réunis à chaque édition</span></div>
+          <div class="fig"><b>1h30</b><span>de webinaire thématisé</span></div>
+          <div class="fig"><b>1<small>/2 mois</small></b><span>un rendez-vous tous les deux mois</span></div>
+        </div>
+        <div class="flow" aria-label="Déroulé d'une session">
+          <div>Webinaire thématisé<small>Les deux coachs traitent le thème du jour</small></div>
+          <div>Q&amp;A<small>Questions en direct</small></div>
+        </div>
+      </div>
+      <div class="panel rise">
+        <p class="q">Sur le plateau</p>
+        <div class="duo">
+          <div class="coach"><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><b>Coach invité n°1</b><span>Entraîneur professionnel</span></div>
+          <span class="vs">+</span>
+          <div class="coach"><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><b>Coach invité n°2</b><span>Entraîneur professionnel</span></div>
+        </div>
+        <p class="q" style="margin-top:6px">Rythme sur l'année</p>
+        <div class="season" aria-label="Un webinaire tous les deux mois">
+          <div class="on"><i></i><span>Sep</span></div><div><i></i><span>Oct</span></div>
+          <div class="on"><i></i><span>Nov</span></div><div><i></i><span>Déc</span></div>
+          <div class="on"><i></i><span>Jan</span></div><div><i></i><span>Fév</span></div>
+          <div class="on"><i></i><span>Mar</span></div><div><i></i><span>Avr</span></div>
+          <div class="on"><i></i><span>Mai</span></div><div><i></i><span>Juin</span></div>
+          <div class="on"><i></i><span>Juil</span></div><div><i></i><span>Août</span></div>
+        </div>
+        <p class="muted" style="font-size:13px">Calendrier indicatif : les mois exacts restent à fixer.</p>
+      </div>
+      <div class="panel red rise">
+        <p class="q">Quel objectif ?</p>
+        <p style="font-size:18px;font-weight:600;line-height:1.5">Rendre accessible l'élite du coaching français en favorisant le partage d'expérience, pour faire progresser le niveau global du coaching en France.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CLASSIQUES ========== -->
+<section class="service" id="classiques">
+  <div class="wrap s-grid">
+    <div class="s-intro rise">
+      <p class="eyebrow">Bibliothèque numérique</p>
+      <h2>Vcoaching Classiques</h2>
+      <p class="q">Qu'est-ce que c'est ?</p>
+      <p class="what">Un espace qui rassemble les meilleurs contenus de 15 années de magazines Vestiaires.</p>
+      <div class="formats">
+        <span class="fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Digital</span>
+        <span class="fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lecture PDF</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel rise">
+        <p class="q">15 ans d'archives</p>
+        <div class="shelf" id="shelf" aria-label="Étagère de magazines Vestiaires"></div>
+        <p class="shelf-note">Survolez les numéros : chaque tranche représente une année de magazines.</p>
+      </div>
+      <div class="panel rise">
+        <p class="q">Quels objectifs ?</p>
+        <ul class="goals">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Offrir aux coachs des contenus opérationnels et des outils clés en main, simples à mettre en place.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>Mettre en avant l'historique et la richesse des contenus de Vestiaires Coaching depuis 15 ans.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg><span>Déployer la bibliothèque de contenus disponibles sur la plateforme Vcoaching.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ÉTRANGER ========== -->
+<section class="service" id="etranger">
+  <div class="wrap s-grid">
+    <div class="s-intro rise">
+      <p class="eyebrow">Plateforme emploi</p>
+      <h2>Coacher à l'étranger</h2>
+      <p class="q">Qu'est-ce que c'est ?</p>
+      <p class="what">Une plateforme d'offres d'emploi dédiée aux abonnés Vestiaires qui cherchent une expérience à l'étranger.</p>
+      <div class="badges">
+        <span class="chip"><span class="dot"></span>Réservé aux abonnés Vestiaires</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel rise">
+        <p class="q">Comment ça marche ?</p>
+        <div class="figs">
+          <div class="fig"><b>10</b><span>offres d'emploi publiées chaque semaine</span></div>
+          <div class="fig"><b>1</b><span>contact privilégié chez chaque recruteur</span></div>
+        </div>
+        <ol class="steps">
+          <li><b>Le coach consulte</b><span>Les nouvelles offres de la semaine sur la plateforme.</span></li>
+          <li><b>Il postule</b><span>Directement depuis son espace abonné.</span></li>
+          <li><b>Sa candidature est transmise</b><span>À un contact privilégié du recruteur, sans intermédiaire.</span></li>
+        </ol>
+      </div>
+      <div class="panel rise">
+        <p class="q">Quels objectifs ?</p>
+        <ul class="goals">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Soutenir l'employabilité des coachs français.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Contribuer à l'image positive des coachs français à l'étranger.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg><span>Déployer la bibliothèque de contenus disponibles sur la plateforme Vcoaching.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RÉCAP ========== -->
+<section class="recap" id="recap">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">En résumé</p>
+      <h2>Les quatre services en un coup d'œil</h2>
+    </div>
+    <div class="table-wrap rise">
+      <table>
+        <thead><tr><th>Service</th><th>Format</th><th>Fréquence</th><th>Accès</th></tr></thead>
+        <tbody>
+          <tr><td>Vest'Air</td><td>Podcast de 15 min</td><td>Série d'épisodes thématiques</td><td>vcoaching.com</td></tr>
+          <tr><td>Vcoaching Live</td><td>Webinaire de 1h30 + Q&amp;A, 2 coachs pros</td><td>Tous les deux mois</td><td>Abonnés Vestiaires</td></tr>
+          <tr><td>Vcoaching Classiques</td><td>Bibliothèque numérique, lecture PDF</td><td>15 ans d'archives</td><td>Plateforme Vcoaching</td></tr>
+          <tr><td>Coacher à l'étranger</td><td>Plateforme d'offres d'emploi</td><td>10 offres par semaine</td><td>Abonnés Vestiaires</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Vestiaires Coaching × UNECATEF · Présentation des nouveaux services</span>
+    <span>Rendez-vous des 19 et 20 octobre 2026</span>
+  </div>
+</footer></div></template>
+
+
+<script>
+/* =====================================================================
+   CONTENU À METTRE À JOUR
+   - MAJ : date affichée en haut à droite
+   - PODCASTS : remplacer les TBD par { nom: "Prénom Nom", detail: "Club · Pays" }
+   - Nouveau sujet : ajouter un bloc dans la vue "accueil" et une vue dédiée
+   ===================================================================== */
+var MAJ = "4 décembre 2026";
+var AUJOURDHUI = [2026, 12, 4];
+/* Réunions : la plus récente en premier. support = lien vers la présentation (à renseigner). */
+var REUNIONS = [
+  { jour: "19", mois: "Octobre 2026", titre: "Rendez-vous UNECATEF", note: "Présentation des quatre nouveaux services Vestiaires Coaching : Vest'Air, Vcoaching Live, Vcoaching Classiques et Coacher à l'étranger.", support: "#reunion-2026-10-19" }
+];
+/* Planning croisé du Projet 50 ans (partie 3).
+   OUVRAGE : production de l'ouvrage collector (jaune, Vestiaires).
+     a / b = début / fin [année, mois, jour] ; ms = date unique ; open = début sans fin connue ; key = étape clé ; qui = précision facultative.
+   EVENEMENT : temps forts de communication, un mois par case (bleu, UNECATEF avec le soutien de Vestiaires). */
+var OUVRAGE = [
+  { c: "Identification des photos obligatoires", qui: "10 à 15 clichés, avec l'UNECATEF", dates: "10 → 24 déc.", a: [2026,12,10], b: [2026,12,24] },
+  { c: "Recherche docu", qui: "50 ans de photos d'entraîneurs", dates: "5 janv. → 10 févr.", a: [2027,1,5], b: [2027,2,10] },
+  { c: "Concept des pages intérieures", qui: "3 à 4 doubles pages", dates: "Début 20 janv.", a: [2027,1,20], open: true },
+  { c: "Validation des clichés", qui: "par l'UNECATEF", dates: "15 févr.", a: [2027,2,15], ms: true },
+  { c: "Écriture des légendes", dates: "20 févr. → 31 mars", a: [2027,2,20], b: [2027,3,31] },
+  { c: "Maquettage", dates: "2 → 24 avr.", a: [2027,4,2], b: [2027,4,24] },
+  { c: "Envoi impression", dates: "10 mai", a: [2027,5,10], ms: true, key: true }
+];
+var EVENEMENT = [
+  { mois: 1, items: [["Mailing anniversaire", "L'UNECATEF fête ses 50 ans"]] },
+  { mois: 2, items: [["Save the date", "Annonce de l'événement et du format"]] },
+  { mois: 3, items: [["Ouverture des inscriptions", ""], ["L'UNECATEF en 10 dates", ""]] },
+  { mois: 4, items: [["3 témoignages concrets", "L'accompagnement et le rôle de l'UNECATEF auprès des entraîneurs syndiqués"]] },
+  { mois: 5, items: [["Annonce des intervenants", "et des thématiques"]] },
+  { mois: 6, span: 2, quand: "Juin → juillet", items: [["J-50", "Compte à rebours avant l'événement"]], final: true }
+];
+var D = function (x) { return new Date(x[0], x[1] - 1, x[2]); };
+
+var TBD = { nom: "TBD", detail: "À confirmer" };
+var PODCASTS = {
+  concept: "Une série de podcasts qui donne la parole aux entraîneurs français partis exercer à l'étranger : leur parcours, leur quotidien, ce que l'expatriation change dans leur métier.",
+  unecatef: [TBD, TBD, TBD, TBD, TBD, TBD],
+  vestiaires: [TBD, TBD, TBD, TBD, TBD, TBD],
+  calendrier: [
+    { mois: "Janvier", an: 2027, invite: TBD },
+    { mois: "Février", an: 2027, invite: TBD },
+    { mois: "Mars", an: 2027, invite: TBD },
+    { mois: "Avril", an: 2027, invite: TBD },
+    { mois: "Mai", an: 2027, invite: TBD },
+    { mois: "Juin", an: 2027, invite: TBD }
+  ]
+};
+/* ===================================================================== */
+
+var AVATAR = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="25" r="11" fill="#4a5a78"/><path d="M10 60c2-12 11-19 22-19s20 7 22 19z" fill="#4a5a78"/></svg>';
+
+/* Illustrations dessinées dans la charte ; remplaçables par des photos */
+function bars(){ var s='', h=[18,36,64,42,90,120,74,140,96,58,110,80,44,70,30,20]; for (var i=0;i<h.length;i++) s+='<rect x="'+(40+i*16)+'" y="'+(180-h[i]/2)+'" width="8" height="'+h[i]+'" rx="4"/>'; return s; }
+var ART = {
+  cinquante: '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g50" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2440"/><stop offset="1" stop-color="#0d1526"/></linearGradient></defs><rect width="640" height="360" fill="url(#g50)"/>'
+    + '<g stroke="rgba(255,255,255,.22)" fill="rgba(255,255,255,.04)"><rect x="372" y="40" width="150" height="104" rx="4" transform="rotate(8 447 92)"/><rect x="430" y="168" width="150" height="104" rx="4" transform="rotate(-6 505 220)"/><rect x="340" y="196" width="120" height="84" rx="4" transform="rotate(4 400 238)"/></g>'
+    + '<text x="36" y="300" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="300" fill="#f03529">50</text>'
+    + '<text x="350" y="326" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#eef2f8">ANS · UNECATEF</text></svg>',
+  podcast: '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14223d"/><stop offset="1" stop-color="#0c1424"/></linearGradient></defs><rect width="640" height="360" fill="url(#gpo)"/>'
+    + '<g fill="none" stroke="rgba(63,141,224,.35)" stroke-width="1.5"><circle cx="470" cy="180" r="150"/><ellipse cx="470" cy="180" rx="62" ry="150"/><ellipse cx="470" cy="180" rx="118" ry="150"/><path d="M320 180h300M336 105h268M336 255h268"/></g>'
+    + '<g fill="#f03529">' + bars() + '</g>'
+    + '<g transform="translate(430 70)"><rect x="0" y="0" width="80" height="128" rx="40" fill="#eef2f8"/><g stroke="#0c1424" stroke-width="4" opacity=".25"><path d="M14 40h52M14 56h52M14 72h52"/></g><path d="M-22 92a62 62 0 0 0 124 0" fill="none" stroke="#eef2f8" stroke-width="10" stroke-linecap="round"/><rect x="35" y="154" width="10" height="34" fill="#eef2f8"/><rect x="8" y="186" width="64" height="10" rx="5" fill="#eef2f8"/></g></svg>',
+  livre: '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#131d33"/>'
+    + '<g transform="translate(200 56) rotate(-6 120 125)"><rect x="18" y="14" width="236" height="250" rx="6" fill="#060b16" opacity=".7"/><rect x="0" y="0" width="236" height="250" rx="6" fill="#eef2f8"/><rect x="0" y="0" width="22" height="250" rx="4" fill="#d3dae6"/><rect x="40" y="26" width="172" height="120" rx="3" fill="#22304b"/><path d="M40 146l50-52 34 30 30-24 58 46z" fill="#33456a"/><circle cx="178" cy="58" r="12" fill="#4a5a78"/><text x="40" y="190" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="17" fill="#0b1220">LE COACH FRANÇAIS</text><text x="40" y="214" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="17" fill="#f03529">EN PHOTOS</text><path d="M196 -4h18v58l-9-9-9 9z" fill="#f03529"/></g></svg>',
+  planning: '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#131d33"/>'
+    + '<g stroke="rgba(255,255,255,.08)">' + [120,206,292,378,464,550].map(function(x){return '<path d="M'+x+' 50v280"/>';}).join('') + '</g>'
+    + '<g font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#a9b4c6" letter-spacing="2">' + ['DÉC','JAN','FÉV','MAR','AVR','MAI'].map(function(m,i){return '<text x="'+(128+i*86)+'" y="40">'+m+'</text>';}).join('') + '</g>'
+    + '<rect x="160" y="70" width="40" height="22" rx="5" fill="#eef2f8"/><rect x="148" y="108" width="58" height="22" rx="5" fill="#3f8de0"/><rect x="220" y="146" width="110" height="22" rx="5" fill="#f03529"/><rect x="334" y="184" width="16" height="16" rx="2" transform="rotate(45 342 192)" fill="#3f8de0"/><rect x="348" y="220" width="116" height="22" rx="5" fill="#eef2f8"/><rect x="470" y="258" width="64" height="22" rx="5" fill="#eef2f8"/><rect x="574" y="294" width="16" height="16" rx="2" transform="rotate(45 582 302)" fill="#eef2f8"/></svg>',
+  comm: (function () {
+    var x0 = 56, x1 = 604, d0 = new Date(2026, 11, 1), days = (new Date(2027, 7, 1) - d0) / 864e5;
+    var X = function (y, m, d) { return (x0 + ((new Date(y, m - 1, d) - d0) / 864e5) / days * (x1 - x0)).toFixed(1); };
+    var F = ' font-family="Archivo, Arial, sans-serif" font-weight="800"';
+    var g = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gcm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14223d"/><stop offset="1" stop-color="#0c1424"/></linearGradient></defs><rect width="640" height="360" fill="url(#gcm)"/>';
+    var mois = ['DÉC.', 'JANV.', 'FÉVR.', 'MARS', 'AVR.', 'MAI', 'JUIN', 'JUIL.'];
+    for (var i = 0; i < 8; i++) {
+      var mx = X(2026, 12 + i, 1);
+      g += '<line x1="' + mx + '" y1="70" x2="' + mx + '" y2="268" stroke="rgba(255,255,255,.08)"/>'
+        + '<text x="' + (+mx + 6) + '" y="292" font-size="13"' + F + ' fill="#a9b4c6" letter-spacing=".04em">' + mois[i] + '</text>';
+    }
+    g += '<line x1="' + x0 + '" y1="268" x2="' + x1 + '" y2="268" stroke="rgba(238,242,248,.35)" stroke-width="2"/>';
+    /* couloir ouvrage (jaune) */
+    [[2026,12,10,2026,12,24],[2027,1,5,2027,2,10],[2027,2,20,2027,3,31],[2027,4,2,2027,4,24]].forEach(function (b) {
+      g += '<rect x="' + X(b[0],b[1],b[2]) + '" y="118" width="' + (X(b[3],b[4],b[5]) - X(b[0],b[1],b[2])).toFixed(1) + '" height="14" rx="7" fill="#f5b82e"/>';
+    });
+    g += '<rect x="' + X(2027,1,20) + '" y="146" width="60" height="10" rx="5" fill="#f5b82e" opacity=".55"/>';
+    [[2027,2,15],[2027,5,10]].forEach(function (m) { var cx = X(m[0],m[1],m[2]); g += '<rect x="' + (cx - 8) + '" y="117" width="16" height="16" rx="2" fill="#f5b82e" transform="rotate(45 ' + cx + ' 125)"/>'; });
+    /* couloir communication (bleu) */
+    for (var k = 1; k <= 5; k++) { var cx2 = X(2027, k, 15); g += '<circle cx="' + cx2 + '" cy="214" r="9" fill="#3f8de0"/><line x1="' + cx2 + '" y1="223" x2="' + cx2 + '" y2="268" stroke="#3f8de0" stroke-width="2" opacity=".5"/>'; }
+    g += '<rect x="' + X(2027,6,1) + '" y="196" width="' + (X(2027,8,1) - X(2027,6,1) - 4).toFixed(1) + '" height="36" rx="8" fill="#3f8de0"/>'
+      + '<text x="' + (+X(2027,6,1) + 12) + '" y="221" font-size="19"' + F + ' fill="#fff">J-50</text>';
+    /* aujourd'hui */
+    var t = X(2026,12,4);
+    g += '<line x1="' + t + '" y1="80" x2="' + t + '" y2="268" stroke="#eef2f8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="' + t + '" cy="268" r="5" fill="#eef2f8"/>';
+    g += '<text x="' + (x0 + 14) + '" y="92" font-size="12"' + F + ' fill="#f5b82e" letter-spacing=".08em">OUVRAGE</text>'
+      + '<text x="' + (x0 + 14) + '" y="186" font-size="12"' + F + ' fill="#8cbcf0" letter-spacing=".08em">COMMUNICATION</text>';
+    return g + '</svg>';
+  })()
+};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function person(p){ return '<div class="person"><div class="avatar">'+AVATAR+'</div><b class="'+(p.nom==='TBD'?'tbd':'')+'">'+esc(p.nom)+'</b><span>'+esc(p.detail)+'</span></div>'; }
+function back(href, txt){ return '<a class="back" href="#'+href+'">← '+txt+'</a>'; }
+
+var VIEWS = {
+  accueil: {
+    crumbs: [],
+    html: function(){ return '<div class="wrap">'
+      + '<div class="view-head"><p class="label">UNECATEF × Vestiaires</p><h1>Projets <em>en cours</em></h1></div>'
+      + '<div class="blocks three">'
+      +   '<a class="block" href="#podcasts"><div class="art">'+ART.podcast+'</div><div class="body"><span class="pill live">En cours</span><p class="proj">Podcasts</p><h2>Expats du Foot</h2><p>La parole aux entraîneurs français qui exercent à l\'étranger, un épisode par mois.</p><span class="go">Ouvrir →</span></div></a>'
+      +   '<a class="block" href="#ouvrage"><div class="art">'+ART.livre+'</div><div class="body"><span class="pill prep">En préparation</span><p class="proj">Projet 50 ans</p><h2>Ouvrage collector</h2><p>Le coach français en photos : la proposition éditoriale.</p><span class="go">Ouvrir →</span></div></a>'
+      +   '<a class="block" href="#communication"><div class="art">'+ART.comm+'</div><div class="body"><span class="pill dispo">Disponible</span><p class="proj">Projet 50 ans</p><h2>Recommandation de planning de communication</h2><p>La production de l\'ouvrage et les temps forts autour de l\'événement, sur une même chronologie.</p><span class="go">Ouvrir →</span></div></a>'
+      + '</div>'
+      + '</div>'; }
+  },
+
+  podcasts: {
+    crumbs: [["Podcasts · Expats du Foot"]],
+    html: function(){ var P = PODCASTS; return '<div class="wrap">'
+      + '<div class="view-head">'+back('accueil','Accueil')+'<span class="pill live">En cours</span><p class="label">Podcasts</p><h1>Expats <em>du Foot</em></h1><p class="lead">'+esc(P.concept)+'</p></div>'
+      + '<div class="stack">'
+      +   '<div class="grid-2">'
+      +     '<section class="panel"><p class="label">Rappel</p><h2>Personnalités proposées par l\'UNECATEF</h2><div class="people">'+P.unecatef.map(person).join('')+'</div></section>'
+      +     '<section class="panel"><p class="label">Propositions</p><h2>Personnalités proposées par Vestiaires</h2><div class="people">'+P.vestiaires.map(person).join('')+'</div></section>'
+      +   '</div>'
+      +   '<section class="panel"><p class="label">Diffusion</p><h2>Calendrier mensuel</h2><div class="cal">'
+      +     P.calendrier.map(function(m){ return '<div class="month"><div class="mh"><b>'+m.mois+'</b><span>'+m.an+'</span></div><div class="mb"><div class="avatar">'+AVATAR+'</div><b class="'+(m.invite.nom==='TBD'?'tbd':'')+'">'+esc(m.invite.nom)+'</b><small>'+esc(m.invite.detail)+'</small></div></div>'; }).join('')
+      +   '</div></section>'
+      + '</div></div>'; }
+  },
+
+  ouvrage: {
+    fit: true,
+    crumbs: [["Projet 50 ans · Ouvrage collector"]],
+    html: function(){ return '<div class="wrap fit-frame">'
+      + '<div class="fit-head"><div>'+back('accueil','Accueil')+'<p class="label">Projet 50 ans · Ouvrage collector</p><h1>Le coach français <em>en photos</em></h1></div><p class="tag">Un ouvrage collector qui raconte 50 ans de coaching à la française à travers ses plus belles images.</p></div>'
+      + '<section class="part" aria-labelledby="p1"><h2 class="part-title" id="p1">Proposition éditoriale</h2><div class="fit-cols">'
+      +   '<section class="panel"><h2>Pourquoi ce format</h2><div class="reasons">'
+      +     '<div class="reason"><b>Un format original</b><span>Une production esthétique et intemporelle.</span></div>'
+      +     '<div class="reason"><b>Un ouvrage qui dure</b><span>Pensé au-delà de l\'anniversaire, pour être utilisé à long terme.</span></div>'
+      +     '<div class="reason"><b>L\'esprit du coach à la française</b><span>Le syndicat en défenseur de cet héritage.</span></div>'
+      +   '</div></section>'
+      +   '<section class="panel"><h2>Des critères objectifs</h2><div class="crits">'
+      +     '<div class="crit"><span class="num">20</span><p>coachs les plus capés en Ligue 1</p></div>'
+      +     '<div class="crit"><span class="num">Tous</span><p>les coachs titrés champions de France</p></div>'
+      +     '<div class="crit"><span class="num">5</span><p>sélectionneurs les plus capés en équipe de France</p></div>'
+      +     '<div class="crit"><span class="num">5</span><p>sélectionneurs à l\'international</p></div>'
+      +     '<div class="crit"><span class="num">5</span><p>coachs les plus capés à l\'étranger, dans les 4 grands championnats</p></div>'
+      +   '</div></section>'
+      +   '<section class="panel last"><h2>Trois chantiers</h2><div class="steps">'
+      +     '<div class="stepline"><span class="n">01</span><div><b>Recherche documentaire</b><span>2 mois pour réunir les plus belles photos d\'entraîneurs.</span></div></div>'
+      +     '<div class="stepline"><span class="n">02</span><div><b>Écriture des légendes</b><span>Replacer chaque cliché dans l\'histoire.</span></div></div>'
+      +     '<div class="stepline"><span class="n">03</span><div><b>Shooting couverture</b><span>Une image originale, produite pour l\'ouvrage.</span></div></div>'
+      +   '</div></section>'
+      + '</div></section>'
+      + '<p class="fit-next">Le calendrier de production est présenté avec les temps forts de communication : <a href="#communication">voir la partie 3 →</a></p>'
+      + '</div>'; }
+  },
+
+  reunions: {
+    crumbs: [["Réunions"]],
+    html: function(){ return '<div class="wrap">'
+      + '<div class="view-head">'+back('accueil','Accueil')+'<p class="label">UNECATEF × Vestiaires</p><h1>Réunions</h1><p class="lead">Les supports présentés lors de nos points d\'étape.</p></div>'
+      + '<div class="meetings">' + REUNIONS.map(function (r) {
+          return '<article class="meeting"><div class="md"><b>' + esc(r.jour) + '</b><span>' + esc(r.mois) + '</span></div><div class="mb"><h2>' + esc(r.titre) + '</h2>' + (r.note ? '<p>' + esc(r.note) + '</p>' : '')
+            + (r.support ? '<a class="go" href="' + esc(r.support) + '">Voir la présentation →</a>' : '<span class="slot">Support à intégrer</span>') + '</div></article>';
+        }).join('') + '</div>'
+      + '</div>'; }
+  },
+
+  "reunion-2026-10-19": {
+    crumbs: [["Réunions", "reunions"], ["19 octobre 2026"]],
+    full: true,
+    html: function(){ return '<div id="pres-host"></div>'; },
+    after: function(){ mountPres('pres-host', 'tpl-reunion-2026-10-19'); }
+  },
+
+  communication: {
+    crumbs: [["Projet 50 ans · Planning prévisionnel"]],
+    html: function(){ return '<div class="wrap">'
+      + '<div class="view-head">'+back('accueil','Accueil')+'<p class="label">Projet 50 ans</p><h1 class="long">Recommandation de planning<br><em>de communication</em></h1><p class="lead">La production de l\'ouvrage collector et les temps forts autour de l\'événement, sur une même chronologie.</p></div>'
+      + '<p class="hypo"><b>Hypothèse de travail</b><span>Planning construit sur un rassemblement entre la <strong>dernière quinzaine d\'août et la rentrée de septembre 2027</strong>. Il sera adapté dès que la date précise sera arrêtée.</span></p>'
+      + '<section class="panel plan-panel" aria-label="Planning prévisionnel du Projet 50 ans">'
+      +   '<h2 class="plan-title">Planning prévisionnel</h2>'
+      +   '<div class="plan-legend"><span><i style="background:var(--yellow)"></i><span><b>Ouvrage collector</b> · Vestiaires</span></span><span><i style="background:var(--blue)"></i><span><b>Communication sur l\'événement</b> · UNECATEF, avec le soutien de Vestiaires si besoin</span></span></div>'
+      +   '<div class="plan-scroll"><div class="plan" id="plan"></div></div>'
+      + '</section>'
+      + '<p class="plan-note" style="margin-top:14px">Les temps forts de communication sont donnés au mois ; leurs dates précises seront fixées avec l\'UNECATEF.</p>'
+      + '</div>'; },
+    after: drawPlan
+
+  }
+};
+
+var PLAN_START = new Date(2026, 11, 1), PLAN_END = new Date(2027, 7, 1);
+function planPct(date){ return (date - PLAN_START) / (PLAN_END - PLAN_START) * 100; }
+function drawPlan(){
+  var el = document.getElementById('plan'); if (!el) return;
+  var names = ['Déc.', 'Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'], cols = [], grid = [];
+  for (var i = 0; i < 8; i++) {
+    var m0 = new Date(2026, 11 + i, 1), m1 = new Date(2026, 12 + i, 1);
+    cols.push(((m1 - m0) / 864e5) + 'fr');
+    if (i) grid.push('linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.08)) ' + planPct(m0).toFixed(3) + '% 0 / 1px 100% no-repeat');
+  }
+  el.style.setProperty('--cols', cols.join(' '));
+  el.style.setProperty('--grid', grid.join(','));
+  var nowX = planPct(D(AUJOURDHUI)).toFixed(2);
+  var now = '<span class="now" style="left:' + nowX + '%"></span>';
+  var html = '<div class="months">' + names.map(function (m, i) { return '<span>' + m + (i === 0 ? ' 2026' : i === 1 ? ' 2027' : '') + '</span>'; }).join('')
+    + '</div>';
+  html += '<div class="lane-name"><i class="bar-c" style="background:var(--yellow)"></i><b>Ouvrage collector</b><small>Production · Vestiaires</small></div>'
+    + '<div class="lane-track ouvrage" id="lane-ouvrage">' + now + OUVRAGE.map(function (k, n) {
+      var shape = k.ms ? '<i class="dia"></i>' : '<i class="seg' + (k.open ? ' open' : '') + '"></i>';
+      return '<div class="pitem' + (k.key ? ' pkey' : '') + '" data-n="' + n + '"><span class="lbl"><em>' + k.dates + '</em><span>' + k.c + '</span>' + (k.qui ? '<small>' + k.qui + '</small>' : '') + '</span>' + shape + '</div>';
+    }).join('') + '</div>';
+  html += '<div class="lane-name"><i class="bar-c" style="background:var(--blue)"></i><b>Communication sur l\'événement</b><small>Temps forts · UNECATEF, soutien Vestiaires</small></div>'
+    + '<div class="lane-track event">' + now + '<span class="now-tag" style="left:' + nowX + '%">Aujourd\'hui</span><div class="event-row">';
+  for (var m = 0; m < 8; m++) {
+    var ev = m > 0 ? EVENEMENT.filter(function (e) { return e.mois === m; })[0] : null;
+    if (!ev) { html += '<div class="ev-empty"></div>'; continue; }
+    html += '<div class="ev' + (ev.final ? ' final' : '') + '"' + (ev.span ? ' style="grid-column: span ' + ev.span + '"' : '') + '><span class="when">' + (ev.quand || names[m]) + '</span>' + ev.items.map(function (t) { return '<p><b>' + t[0] + '</b>' + t[1] + '</p>'; }).join('') + '</div>';
+    if (ev.span) m += ev.span - 1;
+  }
+  html += '</div></div>';
+  el.innerHTML = html;
+  layoutOuvrage();
+}
+function layoutOuvrage(){
+  var track = document.getElementById('lane-ouvrage'); if (!track) return;
+  var W = track.clientWidth, rows = [], rowH = 66, pad = 16;
+  [].forEach.call(track.querySelectorAll('.pitem'), function (node) {
+    var k = OUVRAGE[+node.getAttribute('data-n')];
+    var x0 = planPct(D(k.a)) / 100 * W;
+    var x1 = k.ms ? x0 : k.open ? x0 + 0.09 * W : planPct(new Date(D(k.b).getTime() + 864e5)) / 100 * W;
+    var lw = node.querySelector('.lbl').offsetWidth, end = x0 + lw > W - 4;
+    var a = end ? Math.min(x0, x1 - lw) : x0, b = end ? x1 : Math.max(x1, x0 + lw);
+    var r = 0; while (rows[r] !== undefined && rows[r] > a - 18) r++;
+    rows[r] = b;
+    node.classList.toggle('end', end);
+    node.style.top = (pad + r * rowH) + 'px';
+    if (end) { node.style.left = 'auto'; node.style.right = (W - x1) + 'px'; node.style.width = Math.max(lw, x1 - x0) + 'px'; }
+    else { node.style.left = x0 + 'px'; node.style.right = 'auto'; node.style.width = Math.max(lw, x1 - x0) + 'px'; }
+    var seg = node.querySelector('.seg'); if (seg) seg.style.width = (x1 - x0) + 'px';
+    if (end && seg) seg.style.marginLeft = 'auto';
+  });
+  track.style.height = (pad * 2 + rows.length * rowH - 8) + 'px';
+}
+window.addEventListener('resize', function () { if (document.getElementById('lane-ouvrage')) layoutOuvrage(); });
+
+/* Présentation de réunion : affichée dans le tableau de bord, isolée dans un shadow DOM pour garder ses propres styles. */
+function mountPres(hostId, tplId){
+  var host = document.getElementById(hostId), tpl = document.getElementById(tplId);
+  if (!host || !tpl) return;
+  var root = host.attachShadow({ mode: 'open' });
+  root.appendChild(tpl.content.cloneNode(true));
+  // ancres internes : défilement dans la page, sans toucher à la navigation du tableau de bord
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), el = root.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  });
+  // étagère : 15 tranches de magazines
+  var shelf = root.getElementById('shelf');
+  if (shelf) {
+    var tones = ['#f03529','#c22a21','#1f2d4d','#2b3d66','#e9edf5','#8a1d17','#34497a'];
+    for (var i = 0; i < 15; i++) {
+      var sp = document.createElement('div'), c = tones[(i * 3) % tones.length];
+      sp.className = 'spine'; sp.style.background = c; if (c === '#e9edf5') sp.style.color = '#0a1120';
+      sp.style.height = (130 + ((i * 37) % 50)) + 'px'; sp.style.width = (26 + ((i * 7) % 10)) + 'px';
+      sp.textContent = 'VESTIAIRES'; sp.title = 'Année ' + (i + 1) + ' sur 15';
+      shelf.appendChild(sp);
+    }
+  }
+  // section visible : mise en évidence dans le rail et la barre
+  var links = [].slice.call(root.querySelectorAll('.rail a, .navlinks a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top','vestair','live','classiques','etranger','recap'].forEach(function (id) { var el = root.getElementById(id); if (el) io.observe(el); });
+  }
+}
+
+function render(){
+  var name = (location.hash || '').replace('#', '');
+  if (!VIEWS[name]) name = 'accueil';
+  var v = VIEWS[name];
+  document.getElementById('app').innerHTML = '<section class="view' + (v.fit ? ' fit' : '') + (v.full ? ' full' : '') + '">' + v.html() + '</section>';
+  if (v.after) v.after();
+  document.getElementById('nav-reunions').classList.toggle('on', name === 'reunions');
+  var c = '<a href="#accueil">Accueil</a>';
+  v.crumbs.forEach(function (cr) { c += '<span class="slash">/</span>' + (cr[1] ? '<a href="#' + cr[1] + '">' + esc(cr[0]) + '</a>' : '<b>' + esc(cr[0]) + '</b>'); });
+  document.getElementById('crumbs').innerHTML = c;
+  window.scrollTo(0, 0);
+}
+document.getElementById('updated').textContent = 'Mis à jour le ' + MAJ;
+window.addEventListener('hashchange', render);
+render();
+</script>
