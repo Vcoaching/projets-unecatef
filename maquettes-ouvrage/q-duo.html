@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+  :root { --gold: #b08a4f; --gold-l: #dcc28a; --gold-d: #8a6a35; --paper: #f6f5f2; --ink: #171513; --mist: #857b6c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 2700px; height: 1800px; background: #fff; font-family: Archivo, sans-serif; }
+  .stage { width: 2700px; height: 1800px; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 45%, #ffffff, #eceae6); }
+  .book { position: relative; padding: 14px 20px; border-radius: 8px; background: #171513; box-shadow: 0 60px 90px -30px rgba(23,21,19,.45), 0 18px 30px -12px rgba(23,21,19,.3); }
+  .book::before, .book::after { content: ""; position: absolute; top: 10px; bottom: 10px; width: 11px; background: repeating-linear-gradient(90deg, #ece6da 0 2px, #d2c9b8 2px 3px); }
+  .book::before { left: 9px; border-radius: 3px 0 0 3px; } .book::after { right: 9px; border-radius: 0 3px 3px 0; }
+  .spread { position: relative; z-index: 1; width: 2400px; height: 1500px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  .gold { background: linear-gradient(100deg, var(--gold-d) 0%, var(--gold-l) 40%, var(--gold) 62%, var(--gold-d) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .goldbg { background: linear-gradient(100deg, var(--gold-d), var(--gold-l) 45%, var(--gold)); }
+  .ph { position: absolute; background-repeat: no-repeat; background-size: cover; }
+  .mark { position: absolute; display: flex; align-items: baseline; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-d); }
+  .mark b { font-weight: 900; font-size: 46px; letter-spacing: -.02em; }
+  .pre { display: block; font-weight: 700; font-size: 32px; letter-spacing: .32em; text-transform: uppercase; }
+  .nm { display: block; font-weight: 900; font-stretch: 105%; text-transform: uppercase; line-height: .9; letter-spacing: -.02em; }
+  .txt { font-size: 23px; line-height: 1.7; }
+  .txt p + p { margin-top: 16px; }
+  .rule { display: block; width: 84px; height: 4px; }
+  .folio { position: absolute; bottom: 64px; font-weight: 700; font-size: 15px; letter-spacing: .2em; color: var(--gold-d); }
+  .gutter { position: absolute; left: 1060px; top: 0; width: 280px; height: 1500px; pointer-events: none; z-index: 5;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 35%, rgba(0,0,0,.36) 49.6%, rgba(255,255,255,.2) 50.4%, rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
+  .shine { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,0) 8%, rgba(0,0,0,0) 92%, rgba(0,0,0,.06)); }
+
+  .l-ph { left: 0; top: 0; width: 1200px; height: 800px; background-image: url(stratege.jpg); background-position: 48% 32%; }
+  .l-name { position: absolute; left: 110px; top: 880px; }
+  .l-txt { position: absolute; left: 110px; top: 1150px; width: 820px; }
+  .r-ph { left: 1200px; bottom: 0; width: 1200px; height: 800px; background-image: url(paternel.jpg); background-position: 88% 30%; }
+  .r-name { position: absolute; left: 1310px; top: 140px; }
+  .r-txt { position: absolute; left: 1310px; top: 430px; width: 820px; }
+  .l-name .nm, .r-name .nm { font-size: 112px; }
+  .l-name .pre, .r-name .pre { font-size: 26px; margin-bottom: 10px; }
+  .txt.sm { font-size: 21px; color: #3a362f; }
+  .l-folio { left: 110px; } .r-folio { right: 110px; }
+
+  .who { display: block; margin-top: 20px; font-weight: 600; font-size: 22px; letter-spacing: .26em; text-transform: uppercase; }
+</style></head><body><div class="stage"><div class="book"><div class="spread">
+  <div class="ph l-ph"></div>
+  <div class="l-name"><span class="pre gold">S comme</span><span class="nm">Stratège</span><span class="who">Raynald Denoueix</span></div>
+  <div class="txt sm l-txt"><p>Vision, méthode et sens du collectif : Raynald Denoueix incarne l'art de bâtir une équipe qui pense et joue ensemble. Une approche lucide, un projet cohérent et une confiance partagée, où la stratégie se met toujours au service du groupe.</p></div>
+  <div class="folio l-folio">24</div>
+  <div class="r-name"><span class="pre gold">P comme</span><span class="nm">Paternel</span><span class="who">Guy Roux</span></div>
+  <div class="txt sm r-txt"><p>Une autorité bienveillante, un management à la fois ferme et humain. Guy Roux a su construire dans la durée, transmettre, et donner à ses joueurs la confiance et la force d'oser. Une figure rare, profondément attachée à son club et à ses hommes.</p></div>
+  <div class="ph r-ph"></div>
+  <div class="gutter"></div><div class="shine"></div>
+</div></div></div></body></html>

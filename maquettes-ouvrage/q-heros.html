@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+  :root { --gold: #b08a4f; --gold-l: #dcc28a; --gold-d: #8a6a35; --paper: #f6f5f2; --ink: #171513; --mist: #857b6c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 2700px; height: 1800px; background: #fff; font-family: Archivo, sans-serif; }
+  .stage { width: 2700px; height: 1800px; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 45%, #ffffff, #eceae6); }
+  .book { position: relative; padding: 14px 20px; border-radius: 8px; background: #171513; box-shadow: 0 60px 90px -30px rgba(23,21,19,.45), 0 18px 30px -12px rgba(23,21,19,.3); }
+  .book::before, .book::after { content: ""; position: absolute; top: 10px; bottom: 10px; width: 11px; background: repeating-linear-gradient(90deg, #ece6da 0 2px, #d2c9b8 2px 3px); }
+  .book::before { left: 9px; border-radius: 3px 0 0 3px; } .book::after { right: 9px; border-radius: 0 3px 3px 0; }
+  .spread { position: relative; z-index: 1; width: 2400px; height: 1500px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  .gold { background: linear-gradient(100deg, var(--gold-d) 0%, var(--gold-l) 40%, var(--gold) 62%, var(--gold-d) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .goldbg { background: linear-gradient(100deg, var(--gold-d), var(--gold-l) 45%, var(--gold)); }
+  .ph { position: absolute; background-repeat: no-repeat; background-size: cover; }
+  .mark { position: absolute; display: flex; align-items: baseline; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-d); }
+  .mark b { font-weight: 900; font-size: 46px; letter-spacing: -.02em; }
+  .pre { display: block; font-weight: 700; font-size: 32px; letter-spacing: .32em; text-transform: uppercase; }
+  .nm { display: block; font-weight: 900; font-stretch: 105%; text-transform: uppercase; line-height: .9; letter-spacing: -.02em; }
+  .txt { font-size: 23px; line-height: 1.7; }
+  .txt p + p { margin-top: 16px; }
+  .rule { display: block; width: 84px; height: 4px; }
+  .folio { position: absolute; bottom: 64px; font-weight: 700; font-size: 15px; letter-spacing: .2em; color: var(--gold-d); }
+  .gutter { position: absolute; left: 1060px; top: 0; width: 280px; height: 1500px; pointer-events: none; z-index: 5;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 35%, rgba(0,0,0,.36) 49.6%, rgba(255,255,255,.2) 50.4%, rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
+  .shine { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,0) 8%, rgba(0,0,0,0) 92%, rgba(0,0,0,.06)); }
+
+  .j-ph { inset: 0; background-image: url(heros.jpg); background-size: 3200px auto; background-position: -880px -40px; }
+  .j-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: linear-gradient(180deg, rgba(10,9,8,0), rgba(10,9,8,.78)); }
+  .j-big { position: absolute; left: 90px; bottom: 70px; z-index: 2; color: #fff; }
+  .j-big .pre { font-size: 34px; margin-bottom: 14px; }
+  .j-big .nm { font-size: 300px; letter-spacing: -.035em; color: #fff; }
+  .j-box { position: absolute; right: 110px; top: 110px; width: 560px; padding: 44px 46px 46px; background: rgba(23,21,19,.92); color: #ece7dd; z-index: 2; }
+  .j-box .txt { font-size: 22px; color: #ddd6c9; }
+  .j-box .rule { margin-bottom: 30px; }
+  .j-year { position: absolute; right: 108px; bottom: 96px; z-index: 2; font-weight: 900; font-size: 150px; line-height: 1; letter-spacing: -.03em; -webkit-text-stroke: 2px var(--gold-l); color: transparent; }
+  .j-mark { left: 96px; top: 84px; z-index: 2; color: #fff; } .j-mark span { color: #fff; opacity: .9; }
+
+  .who { display: block; margin-top: 20px; font-weight: 600; font-size: 22px; letter-spacing: .26em; text-transform: uppercase; }
+  .pre { margin-bottom: 34px !important; }
+  .j-shade { height: 820px !important; background: linear-gradient(180deg, rgba(10,9,8,0), rgba(10,9,8,.85) 70%) !important; }
+</style></head><body><div class="stage"><div class="book"><div class="spread">
+  <div class="ph j-ph"></div><div class="j-shade"></div>
+  <div class="mark j-mark"><b class="gold">50</b><span>ans du syndicat</span></div>
+  <div class="j-box"><i class="rule goldbg"></i><div class="txt"><p>En 1998, Aimé Jacquet offre à la France bien plus qu'un titre : une émotion collective, un souvenir qui traverse les générations.</p><p>À force de conviction, de travail et de confiance, il a porté un groupe vers le sommet. Un héros dont la plus belle victoire reste celle du collectif.</p></div></div>
+  <div class="j-big"><span class="pre" style="color:var(--gold-l)">H comme</span><span class="nm">Héros</span><span class="who">Aimé Jacquet</span></div>
+  <div class="j-year">1998</div>
+  <div class="gutter"></div><div class="shine"></div>
+</div></div></div></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+  :root { --gold: #b08a4f; --gold-l: #dcc28a; --gold-d: #8a6a35; --paper: #f6f5f2; --ink: #171513; --mist: #857b6c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 2700px; height: 1800px; background: #fff; font-family: Archivo, sans-serif; }
+  .stage { width: 2700px; height: 1800px; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 45%, #ffffff, #eceae6); }
+  .book { position: relative; padding: 14px 20px; border-radius: 8px; background: #171513; box-shadow: 0 60px 90px -30px rgba(23,21,19,.45), 0 18px 30px -12px rgba(23,21,19,.3); }
+  .book::before, .book::after { content: ""; position: absolute; top: 10px; bottom: 10px; width: 11px; background: repeating-linear-gradient(90deg, #ece6da 0 2px, #d2c9b8 2px 3px); }
+  .book::before { left: 9px; border-radius: 3px 0 0 3px; } .book::after { right: 9px; border-radius: 0 3px 3px 0; }
+  .spread { position: relative; z-index: 1; width: 2400px; height: 1500px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  .gold { background: linear-gradient(100deg, var(--gold-d) 0%, var(--gold-l) 40%, var(--gold) 62%, var(--gold-d) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .goldbg { background: linear-gradient(100deg, var(--gold-d), var(--gold-l) 45%, var(--gold)); }
+  .ph { position: absolute; background-repeat: no-repeat; background-size: cover; }
+  .mark { position: absolute; display: flex; align-items: baseline; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-d); }
+  .mark b { font-weight: 900; font-size: 46px; letter-spacing: -.02em; }
+  .pre { display: block; font-weight: 700; font-size: 32px; letter-spacing: .32em; text-transform: uppercase; }
+  .nm { display: block; font-weight: 900; font-stretch: 105%; text-transform: uppercase; line-height: .9; letter-spacing: -.02em; }
+  .txt { font-size: 23px; line-height: 1.7; }
+  .txt p + p { margin-top: 16px; }
+  .rule { display: block; width: 84px; height: 4px; }
+  .folio { position: absolute; bottom: 64px; font-weight: 700; font-size: 15px; letter-spacing: .2em; color: var(--gold-d); }
+  .gutter { position: absolute; left: 1060px; top: 0; width: 280px; height: 1500px; pointer-events: none; z-index: 5;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 35%, rgba(0,0,0,.36) 49.6%, rgba(255,255,255,.2) 50.4%, rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
+  .shine { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,0) 8%, rgba(0,0,0,0) 92%, rgba(0,0,0,.06)); }
+
+  .spread { background: #141210; }
+  .d-ph { left: 1000px; top: 0; width: 1400px; height: 1500px; background-image: url(winner.jpg); background-position: 42% 40%; }
+  .d-name { position: absolute; left: 110px; top: 330px; z-index: 2; }
+  .d-name .pre { color: #fff; font-size: 34px; margin-bottom: 18px; opacity: .92; }
+  .d-name .nm { font-size: 168px; }
+  .d-txt { position: absolute; left: 110px; top: 900px; width: 600px; color: #cfc8bb; z-index: 2; }
+  .d-txt .rule { margin-bottom: 34px; }
+  .d-mark { left: 110px; top: 96px; }
+  .d-quote { position: absolute; left: 110px; bottom: 100px; font-weight: 300; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: #8d8478; }
+
+</style></head><body><div class="stage"><div class="book"><div class="spread">
+  <div class="ph d-ph"></div>
+  <div class="mark d-mark"><b class="gold">50</b><span>ans du syndicat</span></div>
+  <div class="d-name"><span class="pre">Didier</span><span class="nm gold">Des&shy;champs</span></div>
+  <div class="d-txt"><i class="rule goldbg"></i><div class="txt"><p>Le goût de la gagne, la rigueur du travail et la force du collectif. Didier Deschamps a fait de l'exigence une culture.</p><p>Champion du monde comme joueur puis comme sélectionneur, il incarne cette capacité à transformer la pression en victoire, et les talents en une équipe.</p></div></div>
+  <div class="gutter"></div><div class="shine"></div>
+</div></div></div></body></html>

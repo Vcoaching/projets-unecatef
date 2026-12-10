@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup · Ouvrage anniversaire</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#fff,#e9e6e0);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#171513;overflow:hidden}
+.wrap{display:grid;justify-items:center;gap:22px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8a6a35}
+.book{--w:min(92vw,calc(78vh*1.6));position:relative;width:var(--w);aspect-ratio:16/10;perspective:2600px;transition:transform .7s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.book.closed{transform:translateX(-25%)}
+.book.end{transform:translateX(25%)}
+.half{position:absolute;top:0;width:50%;height:100%;background-repeat:no-repeat;box-shadow:0 40px 70px -30px rgba(23,21,19,.5)}
+.half.l{left:0}.half.r{left:50%}
+.half.empty{box-shadow:none;background:none!important}
+.half::after{content:"";position:absolute;inset:0;pointer-events:none}
+.half.l::after{background:linear-gradient(90deg,rgba(0,0,0,0) 80%,rgba(0,0,0,.22))}
+.half.r::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 20%)}
+.half.empty::after{display:none}
+.leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1);z-index:3}
+.leaf.n{left:50%;transform-origin:0 50%}.leaf.p{left:0;transform-origin:100% 50%}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-repeat:no-repeat}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%);opacity:0;transition:opacity .9s}
+.leaf.go .face::after{opacity:1}
+.nav{display:flex;align-items:center;gap:18px;font-size:13px;color:#6b6358}
+.nav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(23,21,19,.18);font-size:18px}
+.nav button:hover{border-color:#8a6a35;color:#8a6a35}
+.nav button[disabled]{opacity:.3;pointer-events:none}
+.dots{display:flex;gap:8px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(23,21,19,.18)}.dots i.on{background:#b08a4f}
+</style></head><body>
+<div class="wrap">
+  <div class="tag">Mockup · Pour se projeter</div>
+  <div class="book closed" id="book"><div class="half l" id="L"></div><div class="half r" id="R"></div></div>
+  <div class="nav"><button id="prev" aria-label="Page précédente">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Page suivante">→</button></div>
+</div>
+<script>
+const S=(src,side)=>({src,side});
+const SPREADS=[
+  [null,S('flat-cover.jpg','f')],
+  [S('flat-heros.jpg','l'),S('flat-heros.jpg','r')],
+  [S('flat-winner.jpg','l'),S('flat-winner.jpg','r')],
+  [S('flat-duo.jpg','l'),S('flat-duo.jpg','r')],
+  [S('flat-elegance.jpg','l'),S('flat-elegance.jpg','r')]
+];
+SPREADS.flat().forEach(p=>{if(p){const i=new Image();i.src=p.src}});
+const $=id=>document.getElementById(id),book=$('book'),L=$('L'),R=$('R');
+let cur=0,busy=false;
+function paint(el,p){
+  el.classList.toggle('empty',!p);
+  if(!p){el.style.backgroundImage='';return}
+  el.style.backgroundImage=`url(${p.src})`;
+  el.style.backgroundSize=p.side==='f'?'100% 100%':'200% 100%';
+  el.style.backgroundPosition=p.side==='r'?'100% 0':'0 0';
+}
+function ui(){
+  book.classList.toggle('closed',cur===0);
+  $('prev').disabled=cur===0;$('next').disabled=cur===SPREADS.length-1;
+  $('dots').innerHTML=SPREADS.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('');
+}
+function flip(dir){
+  const to=cur+dir; if(busy||to<0||to>=SPREADS.length)return; busy=true;
+  const a=SPREADS[cur],b=SPREADS[to],leaf=document.createElement('div');
+  leaf.className='leaf '+(dir>0?'n':'p');
+  const f=document.createElement('div'),bk=document.createElement('div');
+  f.className='face';bk.className='face back';leaf.append(f,bk);
+  if(dir>0){paint(f,a[1]);paint(bk,b[0]);paint(R,b[1]);}
+  else{paint(f,a[0]);paint(bk,b[1]);paint(L,b[0]);}
+  book.appendChild(leaf);cur=to;ui();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('go');leaf.style.transform=`rotateY(${dir>0?-180:180}deg)`}));
+  leaf.addEventListener('transitionend',e=>{if(e.target!==leaf)return;
+    if(dir>0)paint(L,b[0]);else paint(R,b[1]);leaf.remove();busy=false},{once:false});
+}
+book.addEventListener('click',e=>{const r=book.getBoundingClientRect();flip(cur===0||e.clientX>r.left+r.width/2?1:-1)});
+$('next').onclick=()=>flip(1);$('prev').onclick=()=>flip(-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
+paint(L,SPREADS[0][0]);paint(R,SPREADS[0][1]);ui();
+</script></body></html>
